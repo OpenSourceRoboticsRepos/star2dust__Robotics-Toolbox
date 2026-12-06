@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/octave/vlog.m, docker/demo/run_demo.sh, docker/demo/wu_demo.m, docker/demo/repo_demo.m, docker/demo/common_fk.m
 base_image: ubuntu:24.04 (+ apt octave 8.4.0)
-gpu_required: no
+gpu_required: "no"
 data: synthetic (standard robot D-H/POE models + random chains, defined in the demo)
 demo: GNU Octave runs the authors' example.m and converts POE models of PUMA 560 (std/mdf, arbitrary base/tool), Stanford arm, UR5 (D-H and Modern-Robotics POE), 20 random 7-DOF R/P chains and a SCARA-like chain into standard and modified D-H, checking FK agreement on 1000 random joint configurations; also tests the repo's rvcdlcs dh2poe/poe2dh wrappers
 run_command: docker build --progress=plain -t osrr/star2dust__robotics-toolbox:demo . && docker run --rm --name osrr_poe2dh osrr/star2dust__robotics-toolbox:demo
 result: success
-result_detail: POE->std/mdf D-H FK agreement on all 8 model sets (27 robots, 1000 random q each): max pos error 1.2e-14 m, max rot error 2.6e-15 rad; example.m PUMA matches (4e-16); PUMA/UR5 D-H parameters recovered; repo poe2dh wrapper only exact after re-adding the base row it drops (Rz(pi))
+result_detail: "POE->std/mdf D-H FK agreement on all 8 model sets (27 robots, 1000 random q each): max pos error 1.2e-14 m, max rot error 2.6e-15 rad; example.m PUMA matches (4e-16); PUMA/UR5 D-H parameters recovered; repo poe2dh wrapper only exact after re-adding the base row it drops (Rz(pi))"
 fixes: upstream vlog.m calls non-existent SE3.hatvee -> shim docker/octave/vlog.m; example.m run with source() instead of cd (cwd would shadow the shim); rvctools SerialLink unusable in Octave 8 (dynamicprops) -> D-H FK via stdDH/fkDH products; rotation error via atan2 instead of acos (acos floor 1e-8)
 image_size: 954 MB
 build_minutes: 3
 work_minutes: 40
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
