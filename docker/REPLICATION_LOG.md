@@ -78,7 +78,8 @@ Converted uniform D-H of the PUMA 560 (rows `[theta d alpha a]`, row 1 = base, r
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2017/repos/star2dust__Robotics-Toolbox
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/star2dust__Robotics-Toolbox.git
+cd star2dust__Robotics-Toolbox
 docker build --progress=plain -t osrr/star2dust__robotics-toolbox:demo .
 docker run --rm --name osrr_poe2dh osrr/star2dust__robotics-toolbox:demo            # ends with [demo] RESULT: PASS
 docker run --rm --name osrr_poe2dh -e NTRIALS=5000 -e SEED=7 osrr/star2dust__robotics-toolbox:demo
