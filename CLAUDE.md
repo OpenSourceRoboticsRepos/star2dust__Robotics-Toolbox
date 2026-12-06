@@ -41,3 +41,10 @@ docker run --rm -e NTRIALS=5000 -e SEED=3 osrr/star2dust__robotics-toolbox:demo
   - `repo_demo.m` (Part C): repo `dh2poe`/`poe2dh` with rvctools helpers. rvctools `SerialLink` cannot be built in Octave 8 (`class not found: dynamicprops`), so D-H FK is a product of `stdDH`.
 - `docker/octave/vlog.m` — shim for the broken upstream `vlog`.
 - Do not edit upstream files; put shims in `docker/`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/star2dust__robotics-toolbox:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/star2dust__robotics-toolbox:demo osrr/star2dust__robotics-toolbox:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
